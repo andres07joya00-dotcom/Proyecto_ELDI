@@ -99,3 +99,7 @@ Nuestra participación fue central en la dirección del proyecto, la integració
 Preferimos detallar las tareas realizadas y también reconocemos que recibir una explicación o una propuesta de código exige estudiarla y contrastarla con el comportamiento del circuito.
 
 Como autores del proyecto, asumimos la responsabilidad de revisar lo que incorporamos, comprender el diseño y sustentar los resultados presentados. Las pruebas físicas que se reportan en el informe corresponden al trabajo realizado por nuestro equipo.
+
+## Preparación del repositorio para publicación (diciembre de 2026)
+
+En esta etapa también se utilizó ChatGPT como apoyo para reorganizar carpetas, redactar la guía de reproducción, preparar un ejecutor de simulaciones y un flujo de integración continua, y generar comprobaciones automáticas de mapeo, color y UART. El RTL original se conserva sin cambios funcionales. Los 40 escenarios originales siguen siendo simulaciones para inspección de ondas; las nuevas comprobaciones automáticas se identifican por separado.
