@@ -103,3 +103,8 @@ Como autores del proyecto, asumimos la responsabilidad de revisar lo que incorpo
 ## Preparación del repositorio para publicación (diciembre de 2026)
 
 En esta etapa también se utilizó ChatGPT como apoyo para reorganizar carpetas, redactar la guía de reproducción, preparar un ejecutor de simulaciones y un flujo de integración continua, y generar comprobaciones automáticas de mapeo, color y UART. El RTL original se conserva sin cambios funcionales. Los 40 escenarios originales siguen siendo simulaciones para inspección de ondas; las nuevas comprobaciones automáticas se identifican por separado.
+
+
+## Cierre de la versión 1.0.0
+
+La herramienta también asistió en revisar el ZIP de Vivado aportado por el autor, comparar sus fuentes con el RTL del repositorio, resumir los reportes y documentar la versión y su publicación automatizada. Los reportes de Vivado y el montaje físico proceden del trabajo aportado por los autores; no se presentan como pruebas físicas realizadas por la IA.

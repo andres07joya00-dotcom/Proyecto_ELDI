@@ -29,3 +29,40 @@ jobs:
           if test -f build/sim/results.json; then
             cat build/sim/results.json
           fi
+
+  release:
+    needs: simulations
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Publish the version after validation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(tr -d '\r\n' < VERSION)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo 'Invalid VERSION'; exit 1; }
+          tag="v$version"
+          notes="docs/releases/$tag.md"
+          test -f "$notes"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+            exit 0
+          fi
+          gh release create "$tag" \
+            --target "$GITHUB_SHA" \
+            --title "$tag - Matriz LED RGB con FPGA y UART" \
+            --notes-file "$notes" \
+            docs/validation/nexys4ddr/manifest.json \
+            docs/validation/nexys4ddr/drc.rpt \
+            docs/validation/nexys4ddr/route_status.rpt \
+            docs/validation/nexys4ddr/timing_summary_excerpt.txt \
+            docs/validation/nexys4ddr/bitstream_log_excerpt.txt

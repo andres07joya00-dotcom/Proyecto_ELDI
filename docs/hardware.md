@@ -6,9 +6,9 @@ Los autores reportan haber probado el controlador en Basys 3 y Nexys 4 DDR. El R
 
 | Elemento | Dato confirmado |
 |---|---|
-| Fuente de la matriz | 5 V; corriente nominal pendiente de registrar |
+| Fuente de la matriz | 5 V - 5 A |
 | Adaptacion de nivel | 74HCT245 |
-| Herramienta de implementacion | Vivado 2025; revision menor pendiente de registrar |
+| Herramienta de implementacion | Vivado 2025.2.1, confirmado en los reportes aportados |
 | Tarjetas probadas | Basys 3 y Nexys 4 DDR |
 
 ## Pines
@@ -71,14 +71,10 @@ Dispositivos seleccionados por el script:
 | Basys 3 | xc7a35tcpg236-1 |
 | Nexys 4 DDR | xc7a100tcsg324-1 |
 
-Revisa la etiqueta de tu tarjeta y la instalacion de Vivado. El resultado se guarda en `build/fpga/<tarjeta>/` junto con los reportes. La verificacion del script en Vivado esta pendiente hasta ejecutar ambos objetivos.
+Revisa la etiqueta de tu tarjeta y la instalacion de Vivado. El resultado se guarda en `build/fpga/<tarjeta>/` junto con los reportes. La implementación aportada confirma generación de bitstream para Nexys 4 DDR con Vivado 2025.2.1 y coincide con el RTL actual al retirar comentarios y formato. La ejecución independiente de este script y un reporte de implementación para Basys 3 no se incluyen en esa evidencia; las pruebas físicas en ambas tarjetas son las reportadas por el autor.
 
-## Datos que faltan para cerrar la guia del montaje
+## Evidencia de la versión 1.0.0
 
-- Modelo/revision exactos de la matriz.
-- Corriente nominal de la fuente de 5 V.
-- Esquema exacto de conexion del 74HCT245.
-- Revision menor de Vivado 2025 y reportes de la construccion reproducida.
-- Foto o diagrama del montaje que permita identificar DIN, GND y alimentacion.
+El autor confirma una fuente de **5 V - 5 A**, adaptación con **74HCT245** y funcionamiento físico en ambas tarjetas. El [informe original](INFORME_FINAL.pdf) documenta el montaje; la [validación de implementación](validation/README.md) añade reportes y huellas SHA-256 del ZIP y del bitstream de Nexys.
 
-El [informe original](INFORME_FINAL.pdf) contiene evidencias de montaje. Los puntos anteriores deben confirmarse antes de presentar una version como reproduccion fisica completamente documentada.
+Para identificar por completo una réplica conviene registrar también la revisión de la matriz y el cableado exacto empleado. La fuente indicada describe el montaje probado, no un presupuesto de consumo para cualquier brillo o panel.

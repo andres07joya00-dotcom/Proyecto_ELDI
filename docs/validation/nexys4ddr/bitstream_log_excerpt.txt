@@ -1,0 +1,9 @@
+EXCERPT from impl_1/runme.log in project_2.zip
+
+****** Vivado v2025.2.1 (64-bit)
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+****** Vivado v2025.2.1 (64-bit)
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+Command: write_bitstream -force main.bit
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+write_bitstream completed successfully

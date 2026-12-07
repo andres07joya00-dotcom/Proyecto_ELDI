@@ -1,11 +1,13 @@
 # Matriz LED RGB con FPGA y control de texto por UART
 
+**Versión 1.0.0** · [Descargas](https://github.com/andres07joya00-dotcom/Proyecto_ELDI/releases/tag/v1.0.0) · [Validación](docs/validation/README.md)
+
 Controlador de una matriz WS2812B de **8 x 32 pixeles**, implementado en Verilog. Muestra texto desplazable, permite seleccionar ocho colores mediante interruptores y recibe hasta 32 caracteres por UART.
 
 Proyecto academico de Electronica Digital de la Escuela Colombiana de Ingenieria Julio Garavito, desarrollado en 2026-2.
 
 - **Hardware:** Basys 3 y Nexys 4 DDR; los autores reportan pruebas fisicas en ambas tarjetas.
-- **Montaje reportado:** fuente externa de 5 V y adaptacion de nivel con 74HCT245.
+- **Montaje reportado:** fuente externa de **5 V - 5 A** y adaptacion de nivel con 74HCT245.
 - **Simulacion:** Icarus Verilog; GTKWave es opcional para ver ondas.
 - **Interfaz:** reloj de 100 MHz; UART a 115200 baudios, 8N1; salida GRB de 24 bits.
 - **Licencia:** [MIT](LICENSE).
@@ -49,7 +51,7 @@ Consulta [las pruebas y sus alcances](docs/simulation.md) y [la arquitectura](do
 
 ## Implementar en una tarjeta
 
-Los autores utilizaron Vivado 2025; la revision menor no quedo especificada. Usa una instalacion con soporte para Artix-7. Desde la raiz del repositorio, ejecuta **solo el comando de tu tarjeta**:
+La evidencia de implementación incluida se generó con **Vivado 2025.2.1** para Nexys 4 DDR. Usa una instalacion con soporte para Artix-7. Desde la raiz del repositorio, ejecuta **solo el comando de tu tarjeta**:
 
 ```bash
 vivado -mode batch -source scripts/build.tcl -tclargs basys3
@@ -58,7 +60,7 @@ vivado -mode batch -source scripts/build.tcl -tclargs nexys4ddr
 
 El script utiliza el mismo RTL de `rtl/` que las simulaciones, selecciona el dispositivo y carga un unico archivo de constraints. Guarda el bitstream y los reportes en `build/fpga/<tarjeta>/`. Si una instalacion de Vivado no incluye ese dispositivo, la construccion se detendra.
 
-La guia de [hardware y conexiones](docs/hardware.md) incluye los pines de ambas tarjetas y los datos de montaje que deben acompanar una reproduccion fisica. El script de construccion debe verificarse en Vivado antes de marcar una entrega como validada.
+La guia de [hardware y conexiones](docs/hardware.md) incluye los pines de ambas tarjetas y los datos de montaje que deben acompanar una reproduccion fisica. El ZIP aportado por el autor confirma síntesis, implementación y generación del bitstream de Nexys 4 DDR para el mismo RTL. El script nuevo reproduce el flujo por Tcl; su ejecución independiente todavía no está documentada. Consulta el [alcance de la validación](docs/validation/README.md).
 
 ## Carpetas
 
@@ -85,6 +87,8 @@ Los VCD y VVP antiguos permanecen en el historial Git. La version actual los reg
 - [Pruebas iniciales](examples/initial/README.md).
 - [Declaracion de uso de IA](DECLARACION_DE_IA.md).
 - [Como contribuir](CONTRIBUTING.md).
+- [Evidencia de validación](docs/validation/README.md).
+- [Notas de v1.0.0](docs/releases/v1.0.0.md).
 - [Pasos para preparar una version](docs/releasing.md).
 
 ## Autoria y licencia

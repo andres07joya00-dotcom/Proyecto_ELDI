@@ -1,18 +1,14 @@
-# Preparar una version descargable
+# Publicar una versión
 
-Antes de crear una etiqueta `v1.0.0`:
+La versión actual se registra en `VERSION`. Las notas correspondientes se guardan en `docs/releases/vX.Y.Z.md`.
 
-- [ ] Ejecutar las comprobaciones automaticas y los 40 escenarios desde una copia limpia.
-- [ ] Revisar las ondas de los casos relevantes y registrar las versiones de herramientas.
-- [ ] Construir con Vivado para Basys 3 y Nexys 4 DDR; guardar los reportes.
-- [ ] Completar los datos pendientes de la guia de hardware y comprobar el montaje documentado.
-- [ ] Revisar README, enlaces, autoria y licencia.
-- [ ] Incorporar los cambios aprobados en la rama principal.
+1. Actualizar VERSION, CHANGELOG y las notas de la entrega.
+2. Revisar la documentación de hardware y las evidencias con sus alcances.
+3. Ejecutar `python3 scripts/simulate.py --checks --all` desde una copia limpia.
+4. Integrar los cambios aprobados en main.
 
-Despues, crear una release asociada a una etiqueta. GitHub genera los archivos de codigo fuente ZIP y TAR.GZ. Se pueden adjuntar por separado bitstreams validados, reportes y un paquete opcional de ondas.
+Tras un push a main, GitHub Actions ejecuta las simulaciones. Si finalizan correctamente, el trabajo `release` crea la etiqueta y la publicación indicadas por VERSION cuando aún no existen. Adjunta las evidencias de validación seleccionadas; GitHub añade los ZIP/TAR.GZ de código fuente. Una publicación existente se conserva sin sustituir archivos.
 
-Un bitstream debe indicar la tarjeta/dispositivo, version de Vivado y commit del que procede. No distribuir el mismo bitstream como si sirviera para las dos tarjetas.
+Los bitstreams deben identificar tarjeta, dispositivo, versión de Vivado y fuentes de origen. Un archivo de Nexys 4 DDR no debe presentarse como un bitstream de Basys 3.
 
-Los VCD y VVP se regeneran y no se incluyen en el codigo fuente. Si se quieren conservar como evidencia, se pueden adjuntar a una release junto con el commit de origen. Los archivos antiguos siguen en el historial Git; esta reorganizacion no lo reescribe.
-
-Para repetir exactamente una entrega, registrar su commit completo. Una rama puede seguir cambiando despues de descargarla.
+Los VCD/VVP se regeneran; no se incluyen en el código fuente. Las versiones anteriores continúan en el historial Git. Para repetir una entrega se debe registrar su commit completo.
