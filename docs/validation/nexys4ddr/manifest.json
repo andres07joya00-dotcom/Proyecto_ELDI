@@ -1,0 +1,91 @@
+{
+  "evidence_archive": "project_2.zip",
+  "archive_sha256": "1eca38c9ad855a4cde0959e87e0d6685598bf1c8d574e23fb303c18d3209f51c",
+  "tool": "Vivado 2025.2.1",
+  "tool_build": "6403652",
+  "device": "xc7a100tcsg324-1",
+  "board": "Nexys 4 DDR",
+  "implementation_report_date": "2026-11-15",
+  "clock_mhz": 100,
+  "routing_errors": 0,
+  "setup_wns_ns": 1.175,
+  "setup_tns_ns": 0.0,
+  "hold_whs_ns": 0.144,
+  "hold_ths_ns": 0.0,
+  "bitstream_generation": "success",
+  "bitstream": {
+    "archive_path": "project_2/project_2.runs/impl_1/main.bit",
+    "bytes": 3825907,
+    "sha256": "ec746ab888ebcc09ca7bde9df0bbd3d0f47276839426c2a7c3fe2f36877ae467",
+    "distribution": "Original bitstream retained in the user-supplied archive; rebuild from RTL for release targets."
+  },
+  "warnings": [
+    {
+      "rule": "CFGBVS-1",
+      "count": 1,
+      "scope": "Configuration-voltage properties not specified in the archived build"
+    },
+    {
+      "rule": "TIMING-18",
+      "count": 5,
+      "scope": "Four input ports and one output port lack external delay constraints"
+    }
+  ],
+  "rtl_comparison": "Remove comments and whitespace; compare all remaining text. This is a source comparison, not formal equivalence proof.",
+  "sources": [
+    {
+      "archive_path": "project_2/project_2.srcs/sources_1/new/color.v",
+      "repository_path": "rtl/selector_color.v",
+      "normalized_sha256": "16f08ab78c8a9863707aedace138d8edaad94efbf2080d488afc81f625e9c7b1",
+      "match": true
+    },
+    {
+      "archive_path": "project_2/project_2.srcs/sources_1/new/contadores.v",
+      "repository_path": "rtl/Contadores.v",
+      "normalized_sha256": "ee74d6ee954215ea95dc4e06b3914054f3360e9eb5dc80ccfaa6387910af1f86",
+      "match": true
+    },
+    {
+      "archive_path": "project_2/project_2.srcs/sources_1/new/desplazamiento.v",
+      "repository_path": "rtl/desplazamiento.v",
+      "normalized_sha256": "bbab77a439596d57d08333b07cd99d70d99dffe8c0dcfd26c2d38ffa2fd44213",
+      "match": true
+    },
+    {
+      "archive_path": "project_2/project_2.srcs/sources_1/new/main.v",
+      "repository_path": "rtl/main.v",
+      "normalized_sha256": "6bf4fc469682d6ff6d93d3d5da6ecff3f0871bb79820f3fcbea5bc8b96ae8d2a",
+      "match": true
+    },
+    {
+      "archive_path": "project_2/project_2.srcs/sources_1/new/mapeo.v",
+      "repository_path": "rtl/Mapeo_matriz.v",
+      "normalized_sha256": "1481ab20c5f56a3c671a519d18e50a69ff9aa5cfcb9424a1356b85a846c0da2b",
+      "match": true
+    },
+    {
+      "archive_path": "project_2/project_2.srcs/sources_1/new/ROM.v",
+      "repository_path": "rtl/rom_caracteres.v",
+      "normalized_sha256": "fc2ef376e7a68cf7f9b32bd485d924cbd269d02bca388374cbb5226d45ab3298",
+      "match": true
+    },
+    {
+      "archive_path": "project_2/project_2.srcs/sources_1/new/UART.v",
+      "repository_path": "rtl/uart_rx.v",
+      "normalized_sha256": "72d1292fde7d02425fb1bdd13ecb029b66353e7a78d73f547e988ad63d962888",
+      "match": true
+    },
+    {
+      "archive_path": "project_2/project_2.srcs/sources_1/new/uart_frase.v",
+      "repository_path": "rtl/UART_frase.v",
+      "normalized_sha256": "1124e3c595055df64228f42ed516f449a3c329a12f3242cfd3731cabdda89e0d",
+      "match": true
+    }
+  ],
+  "physical_testing": "Author reports testing both Basys 3 and Nexys 4 DDR; this archive documents implementation only for Nexys 4 DDR.",
+  "power_supply": {
+    "volts": 5,
+    "amps": 5
+  },
+  "script_build_status": "The archive is a Vivado project build; execution of the new scripts/build.tcl is not evidenced by this archive."
+}

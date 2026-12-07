@@ -1,0 +1,24 @@
+# Generated simulation and FPGA output
+/build/
+*.vvp
+*.vcd
+*.fst
+*.bit
+*.bin
+*.dcp
+*.jou
+*.log
+*.str
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+# Local Python and editor output
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
