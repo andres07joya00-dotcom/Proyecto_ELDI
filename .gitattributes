@@ -6,3 +6,5 @@
 *.yml text eol=lf
 *.md text eol=lf
 *.pdf binary
+*.vcd -diff linguist-generated=true
+*.vvp -diff linguist-generated=true
