@@ -1,13 +1,13 @@
-# Como contribuir
+# Cómo contribuir
 
-Este es un proyecto academico de electronica digital. Son bienvenidas las correcciones, mejoras de documentacion, pruebas y adaptaciones a otras tarjetas.
+Compartimos este proyecto para que otras personas puedan estudiarlo, reproducirlo y proponer mejoras. Puedes ayudar con correcciones, documentación, nuevas pruebas o adaptaciones a otras tarjetas.
 
-1. Abre un issue explicando el problema o la mejora.
-2. Trabaja en una rama y conserva una sola copia del RTL en `rtl/`.
-3. Ejecuta `python3 scripts/simulate.py --checks` y `python3 scripts/simulate.py --all`.
-4. Si cambias hardware o constraints, indica la tarjeta, version de Vivado y conexion utilizadas. No declares una tarjeta probada sin una prueba fisica.
-5. Envia un pull request con una descripcion concreta del cambio y de su validacion.
+1. Abre un issue y explica qué encontraste o qué te gustaría mejorar.
+2. Trabaja en una rama. Los módulos del controlador están en `rtl/`.
+3. Ejecuta `python3 scripts/simulate.py --checks --all`.
+4. Si cambias conexiones o constraints, indica la tarjeta y la versión de Vivado utilizadas y cómo realizaste la prueba.
+5. Envía un pull request con una explicación del cambio y sus resultados.
 
-Las simulaciones originales requieren inspeccion de ondas. Si corriges comportamiento logico, agrega una comprobacion automatica que detecte el problema.
+Para revisar los escenarios originales usamos las ondas de GTKWave. Si corriges un comportamiento del circuito, incluye una comprobación automática que permita detectar el problema.
 
-Conserva los avisos de autoria y la licencia MIT. Documenta el origen de materiales externos y el uso de asistencia generativa que corresponda.
+Conserva la licencia MIT y los avisos de autoría. Si incorporas material externo o utilizas asistencia de IA, indica cómo lo hiciste.

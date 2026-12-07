@@ -1,14 +1,16 @@
 # Publicar una versión
 
-La versión actual se registra en `VERSION`. Las notas correspondientes se guardan en `docs/releases/vX.Y.Z.md`.
+Guardamos el número de versión en `VERSION` y sus notas en `docs/releases/vX.Y.Z.md`.
 
-1. Actualizar VERSION, CHANGELOG y las notas de la entrega.
-2. Revisar la documentación de hardware y las evidencias con sus alcances.
-3. Ejecutar `python3 scripts/simulate.py --checks --all` desde una copia limpia.
-4. Integrar los cambios aprobados en main.
+Para preparar una nueva entrega:
 
-Tras un push a main, GitHub Actions ejecuta las simulaciones. Si finalizan correctamente, el trabajo `release` crea la etiqueta y la publicación indicadas por VERSION cuando aún no existen. Adjunta las evidencias de validación seleccionadas; GitHub añade los ZIP/TAR.GZ de código fuente. Una publicación existente se conserva sin sustituir archivos.
+1. Actualiza `VERSION`, `CHANGELOG.md` y las notas correspondientes.
+2. Revisa las conexiones y los resultados de las pruebas que vas a incluir.
+3. Ejecuta `python3 scripts/simulate.py --checks --all` desde una copia limpia.
+4. Integra los cambios en `main`.
 
-Los bitstreams deben identificar tarjeta, dispositivo, versión de Vivado y fuentes de origen. Un archivo de Nexys 4 DDR no debe presentarse como un bitstream de Basys 3.
+Después de un push a `main`, GitHub Actions ejecuta las simulaciones. Si terminan correctamente, el trabajo `release` publica la versión indicada cuando todavía no existe. GitHub añade las descargas ZIP y TAR.GZ del código, y el flujo adjunta los reportes seleccionados.
 
-Los VCD/VVP se regeneran; no se incluyen en el código fuente. Las versiones anteriores continúan en el historial Git. Para repetir una entrega se debe registrar su commit completo.
+Para compartir un bitstream, indica la tarjeta, el dispositivo y la versión de Vivado con los que se generó. Cada tarjeta necesita su propia implementación.
+
+Los VCD y VVP se regeneran con los bancos de prueba. Para repetir una entrega concreta, descarga su etiqueta de versión o registra el commit utilizado.

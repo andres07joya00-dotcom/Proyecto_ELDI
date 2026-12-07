@@ -1,6 +1,6 @@
 # Pruebas iniciales del proyecto
 
-Esta carpeta conserva las pruebas utilizadas durante las primeras etapas del desarrollo. Su propósito es estudiar la generación de señales de salida y la representación de una letra fija antes de integrar los módulos del controlador final.
+Comenzamos con estas pruebas para revisar la salida de datos y mostrar una letra fija en la matriz. Después dividimos sus funciones entre los módulos del controlador final.
 
 ## Contenido
 
@@ -141,7 +141,7 @@ Durante el reinicio, `led_data` permanece en cero. Durante la transmisión, se g
 
 Los píxeles del patrón de la letra A reciben el valor `COLOR`. Los demás reciben `24'h000000`, transmitido mediante 24 bits cero con sus respectivos pulsos.
 
-El VCD histórico incluido puede mostrar la jerarquía `tb_ws2812_fastled`. Al regenerarlo con los archivos actuales, la jerarquía corresponde a `tb_testeoA`.
+En algunas capturas de las primeras pruebas aparece la jerarquía `tb_ws2812_fastled`. Al generar las ondas con estos archivos, encontrarás `tb_testeoA`.
 
 ## Visualización de las ondas
 

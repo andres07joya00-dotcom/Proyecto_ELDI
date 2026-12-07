@@ -22,31 +22,31 @@ Usamos la IA para revisar la conexión entre los módulos y entender cómo se ob
 
 También generó el testbench integrado y propuso las ventanas de tiempo para observar el inicio del envío, la duración de los pulsos, el fin del cuadro y la recepción UART. Nosotros aportamos la versión del módulo, la incorporamos al proyecto y trabajamos con las señales obtenidas en la simulación.
 
-### Contadores (`U_cont`)
+### Contadores (`rtl/Contadores.v`)
 
 Nos ayudó a analizar los contadores, sus banderas y las actualizaciones que ocurren en los flancos de reloj. Este apoyo fue especialmente útil para estudiar por qué una bandera se activa antes de que el registro capture su siguiente valor.
 
 A partir del código compartido, la IA generó pruebas de reinicio, avance de bits y píxeles, cambio de columna, fin de cuadro e interrupción del envío. Nosotros ejecutamos las simulaciones y revisamos sus secuencias temporales.
 
-### Mapeo de la matriz (`U_map`)
+### Mapeo de la matriz (`rtl/Mapeo_matriz.v`)
 
 Recibimos ayuda para explicar el recorrido en zigzag y la inversión de las filas en las columnas impares.
 
 La IA preparó el testbench por intervalos y calculó las coordenadas esperadas. Nosotros trabajamos en el esquemático, la selección de señales y las capturas utilizadas para mostrar los cambios entre columnas y las posiciones finales de la matriz.
 
-### ROM de caracteres (`U_rom`)
+### ROM de caracteres (`rtl/rom_caracteres.v`)
 
 Pedimos ayuda para generar y ampliar los patrones de letras, números, signos y símbolos gráficos. Por esta razón, reconocemos una participación importante de la IA en el código del banco de caracteres.
 
 También recibimos apoyo para revisar la codificación de seis bits y generar pruebas que recorrieran los caracteres y sus ocho filas. Como equipo definimos los caracteres requeridos, integramos la ROM y revisamos su relación con el desplazamiento y la selección del píxel.
 
-### Desplazamiento (`U_scroll`)
+### Desplazamiento (`rtl/desplazamiento.v`)
 
 Usamos la IA para estudiar la función de los registros de inicio y de los registros que recorren las columnas del cuadro. Consultamos sobre el espacio entre caracteres, el relleno inicial y el avance después de varios cuadros.
 
 La IA generó pruebas para observar esos comportamientos, incluyendo la entrada del texto y su regreso al inicio. Nosotros aportamos versiones del módulo y del esquemático, y trabajamos en la interpretación de los índices y subcolumnas.
 
-### Selector de color (`U_color`)
+### Selector de color (`rtl/selector_color.v`)
 
 Nos apoyamos en la IA para revisar el formato GRB, las dos etapas de sincronización de los interruptores y la actualización del color durante el reinicio.
 
@@ -68,7 +68,7 @@ La IA preparó pruebas de letras, dígitos, signos, símbolos gráficos, Backspa
 
 También utilizamos sus explicaciones para documentar la generación de una señal periódica y la visualización de una letra A fija.
 
-Estas pruebas forman parte de las primeras etapas del proyecto. El historial disponible permite identificar la asistencia recibida para explicarlas y documentarlas, aunque la autoría inicial de cada línea de esas versiones queda sin una atribución completa.
+Estas pruebas forman parte de las primeras etapas del proyecto. Usamos sus explicaciones para documentarlas, aunque no tenemos un registro línea por línea del apoyo recibido en esas primeras versiones.
 
 ## Bancos de prueba y revisión de resultados
 
@@ -98,13 +98,16 @@ Nuestra participación fue central en la dirección del proyecto, la integració
 
 Preferimos detallar las tareas realizadas y también reconocemos que recibir una explicación o una propuesta de código exige estudiarla y contrastarla con el comportamiento del circuito.
 
-Como autores del proyecto, asumimos la responsabilidad de revisar lo que incorporamos, comprender el diseño y sustentar los resultados presentados. Las pruebas físicas que se reportan en el informe corresponden al trabajo realizado por nuestro equipo.
+Nos hacemos cargo de revisar lo que incorporamos, comprender el diseño y sustentar los resultados. Realizamos las pruebas físicas que aparecen en el informe.
 
-## Preparación del repositorio para publicación (diciembre de 2026)
+## Organización y publicación del repositorio
 
-En esta etapa también se utilizó ChatGPT como apoyo para reorganizar carpetas, redactar la guía de reproducción, preparar un ejecutor de simulaciones y un flujo de integración continua, y generar comprobaciones automáticas de mapeo, color y UART. El RTL original se conserva sin cambios funcionales. Los 40 escenarios originales siguen siendo simulaciones para inspección de ondas; las nuevas comprobaciones automáticas se identifican por separado.
+También usamos ChatGPT para organizar las carpetas, preparar las instrucciones de reproducción y añadir el ejecutor de simulaciones, GitHub Actions y las comprobaciones automáticas de mapeo, colores y UART.
 
+Conservamos el funcionamiento del RTL. Los 40 escenarios del proyecto generan ondas para revisarlas en GTKWave, y las comprobaciones nuevas verifican automáticamente los casos que describimos en la guía de simulación.
 
 ## Cierre de la versión 1.0.0
 
-La herramienta también asistió en revisar el ZIP de Vivado aportado por el autor, comparar sus fuentes con el RTL del repositorio, resumir los reportes y documentar la versión y su publicación automatizada. Los reportes de Vivado y el montaje físico proceden del trabajo aportado por los autores; no se presentan como pruebas físicas realizadas por la IA.
+Compartimos el proyecto de Vivado para revisar sus reportes, comparar las fuentes y documentar los resultados de implementación. ChatGPT nos ayudó con esa revisión, las notas de la versión y la publicación.
+
+Los reportes se generaron al ejecutar Vivado y las pruebas del montaje las realizamos como equipo.

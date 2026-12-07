@@ -9,29 +9,29 @@
   "clock_mhz": 100,
   "routing_errors": 0,
   "setup_wns_ns": 1.175,
-  "setup_tns_ns": 0.0,
+  "setup_tns_ns": 0,
   "hold_whs_ns": 0.144,
-  "hold_ths_ns": 0.0,
+  "hold_ths_ns": 0,
   "bitstream_generation": "success",
   "bitstream": {
     "archive_path": "project_2/project_2.runs/impl_1/main.bit",
     "bytes": 3825907,
     "sha256": "ec746ab888ebcc09ca7bde9df0bbd3d0f47276839426c2a7c3fe2f36877ae467",
-    "distribution": "Original bitstream retained in the user-supplied archive; rebuild from RTL for release targets."
+    "distribution": "Conservamos el bitstream original en project_2.zip. Para otra tarjeta, genera su implementación a partir del RTL y los constraints correspondientes."
   },
   "warnings": [
     {
       "rule": "CFGBVS-1",
       "count": 1,
-      "scope": "Configuration-voltage properties not specified in the archived build"
+      "scope": "En esta implementación no se especificaron las propiedades de tensión del banco de configuración."
     },
     {
       "rule": "TIMING-18",
       "count": 5,
-      "scope": "Four input ports and one output port lack external delay constraints"
+      "scope": "Cuatro entradas y una salida quedaron sin retardos externos definidos."
     }
   ],
-  "rtl_comparison": "Remove comments and whitespace; compare all remaining text. This is a source comparison, not formal equivalence proof.",
+  "rtl_comparison": "Comparamos las fuentes retirando comentarios y espacios. Los ocho módulos coincidieron.",
   "sources": [
     {
       "archive_path": "project_2/project_2.srcs/sources_1/new/color.v",
@@ -82,10 +82,10 @@
       "match": true
     }
   ],
-  "physical_testing": "Author reports testing both Basys 3 and Nexys 4 DDR; this archive documents implementation only for Nexys 4 DDR.",
+  "physical_testing": "Probamos el montaje en Basys 3 y Nexys 4 DDR. Este archivo recoge los reportes de implementación de Nexys 4 DDR.",
   "power_supply": {
     "volts": 5,
     "amps": 5
   },
-  "script_build_status": "The archive is a Vivado project build; execution of the new scripts/build.tcl is not evidenced by this archive."
+  "script_build_status": "Los reportes corresponden al proyecto de Vivado. El script scripts/build.tcl se añadió después y su ejecución independiente todavía no está registrada."
 }

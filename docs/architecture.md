@@ -1,5 +1,7 @@
 # Arquitectura y funcionamiento
 
+Dividimos el controlador en módulos para trabajar por separado la temporización, el recorrido de la matriz, los caracteres, el desplazamiento, el color y la recepción UART. Aquí explicamos cómo se conectan y qué hace cada uno.
+
 ## Funcionalidades
 
 - Control de los 256 píxeles de la matriz.
