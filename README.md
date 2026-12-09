@@ -8,6 +8,8 @@ El controlador maneja una matriz WS2812B de **8 × 32 píxeles**, permite selecc
 
 ## Qué utilizamos
 
+Para reproducir el proyecto, empieza por la [guía del montaje y los pines](docs/hardware.md). Para seguir una letra desde el puerto UART hasta la matriz, consulta el [recorrido de la señal](docs/architecture.md#arquitectura).
+
 - **Tarjetas:** probamos el montaje en Basys 3 y Nexys 4 DDR.
 - **Alimentación:** fuente externa de **5 V - 5 A**.
 - **Adaptación de nivel:** 74HCT245 entre la FPGA y la entrada de datos de la matriz.
@@ -99,6 +101,6 @@ Los archivos VCD y VVP se regeneran al ejecutar las pruebas. Así podemos compar
 
 ## Equipo y licencia
 
-Somos dos estudiantes de Ingeniería Electrónica y desarrollamos el proyecto en equipo. Los integrantes están en [AUTHORS.md](AUTHORS.md).
+Somos [Andrés Felipe Joya Ruiz](https://github.com/andres07joya00-dotcom) y [Miguel Ángel Bohórquez Hernández](https://github.com/Duperlo72). Desarrollamos juntos el controlador como proyecto de Electrónica Digital. Puedes [consultar los créditos](AUTHORS.md) o [citar el proyecto](CITATION.cff).
 
 Compartimos el código y nuestra documentación bajo la [licencia MIT](LICENSE). Los materiales externos conservan sus condiciones de uso.

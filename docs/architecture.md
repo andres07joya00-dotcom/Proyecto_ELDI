@@ -19,6 +19,21 @@ Dividimos el controlador en módulos para trabajar por separado la temporizació
 
 El módulo superior es `main`, definido en `rtl/main.v`.
 
+```mermaid
+flowchart LR
+    RX[Entrada UART] --> U[uart_rx] --> F[uart_frase]
+    F -->|Texto| D[desplazamiento]
+    T[contadores] -->|Índice de píxel| M[mapeo_matriz]
+    M -->|Columna| D
+    D -->|Código de carácter| R[rom_caracteres]
+    M -->|Fila| R
+    D -->|Bit del glifo| P[Salida en main]
+    R -->|Píxeles de la fila| P
+    S[Interruptores] --> C[selector_color] --> P
+    T -->|Tiempos y bits| P
+    P -->|Datos_LED| A[74HCT245] --> LED[Matriz WS2812B]
+```
+
 | Instancia | Módulo | Función |
 |---|---|---|
 | `u_cont` | `contadores` | Genera los tiempos e índices de transmisión y las banderas de finalización. |

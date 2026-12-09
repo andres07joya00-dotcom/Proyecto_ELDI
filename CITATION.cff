@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Si utilizas este proyecto, puedes citarlo con estos datos."
+title: "Matriz LED RGB con FPGA y control de texto por UART"
+type: software
+authors:
+  - given-names: "Andrés Felipe"
+    family-names: "Joya Ruiz"
+  - given-names: "Miguel Ángel"
+    family-names: "Bohórquez Hernández"
+repository-code: "https://github.com/andres07joya00-dotcom/RGB-LED-Matrix-Scrolling-Display-with-UART-Text-Control"
+license: MIT
